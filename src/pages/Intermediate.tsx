@@ -151,19 +151,30 @@ export default function Intermediate() {
                     <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/30">Segundos</span>
                   </motion.div>
                 ) : (
-                  <motion.div 
+                    <motion.div 
                     key="button"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="w-full"
+                    className="w-full space-y-4"
                   >
                     <button 
                       onClick={handleFinalDownload}
                       className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-black py-6 rounded-2xl text-2xl transition-all flex items-center justify-center gap-4 shadow-2xl shadow-cyan-600/40"
                     >
-                      <span>LIBERAR DOWNLOAD</span>
+                      <span>BAIXAR ARQUIVO</span>
                       <DownloadIcon size={28} />
                     </button>
+
+                    <a 
+                      href="https://www.highperformatnetwork.com/29186186/" 
+                      target="_blank" 
+                      rel="noreferrer"
+                      className="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2 text-sm"
+                    >
+                      <ExternalLink size={18} />
+                      SERVIDOR ALTERNATIVO (ULTRA VELOZ)
+                    </a>
+
                     <div className="mt-6 flex items-center justify-center gap-2 text-green-500 text-sm font-bold uppercase tracking-wider animate-pulse">
                       <ShieldCheck size={18} />
                       <span>Verificação Completa</span>

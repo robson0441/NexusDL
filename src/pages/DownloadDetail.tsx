@@ -143,9 +143,11 @@ export default function DownloadDetail() {
                   <Info className="text-orange-500" size={20} />
                   Sobre este arquivo
                 </h3>
-                <div className="prose prose-invert max-w-none text-white/70 leading-relaxed">
+                <div className="prose prose-invert max-w-none text-white/70 leading-relaxed mb-12">
                   {download.description || 'Nenhuma descrição detalhada disponível.'}
                 </div>
+                
+                <AdPlaceholder type="banner" />
               </div>
             </motion.div>
           </div>

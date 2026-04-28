@@ -22,8 +22,13 @@ export const Navbar: React.FC = () => {
   const handleLogin = async () => {
     try {
       await signInWithPopup(auth, googleProvider);
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      console.error("Login Error:", error);
+      if (error.code === 'auth/unauthorized-domain') {
+        alert("Este domínio não está autorizado no Firebase Console. Adicione seu URL em Authentication > Settings > Authorized Domains.");
+      } else {
+        alert("Erro ao fazer login: " + (error.message || "Tente novamente"));
+      }
     }
   };
 
@@ -39,7 +44,7 @@ export const Navbar: React.FC = () => {
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
-      scrolled ? "bg-[#0a0502]/80 backdrop-blur-md border-bottom border-white/5 py-3" : "bg-transparent"
+      scrolled ? "bg-[#030712]/80 backdrop-blur-md border-b border-white/5 py-3" : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
@@ -102,7 +107,7 @@ export const Navbar: React.FC = () => {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden absolute top-full left-0 right-0 bg-[#0a0502] border-t border-white/5 p-6 flex flex-col gap-6"
+          className="md:hidden absolute top-full left-0 right-0 bg-[#030712] border-t border-white/5 p-6 flex flex-col gap-6"
         >
           <Link to="/" onClick={() => setMobileMenuOpen(false)}>Início</Link>
           <Link to="/categories" onClick={() => setMobileMenuOpen(false)}>Categorias</Link>

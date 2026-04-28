@@ -6,6 +6,7 @@ import DownloadDetail from './pages/DownloadDetail';
 import Intermediate from './pages/Intermediate';
 import AdminDashboard from './pages/Admin/Dashboard';
 import { useAuthState } from './hooks/useAuthState';
+import { AdsterraScript } from './components/AdsterraAds';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, isAdmin, loading } = useAuthState();
@@ -21,6 +22,10 @@ export default function App() {
   return (
     <Router>
       <div className="min-h-screen">
+        {/* Scripts Globais Adsterra */}
+        <AdsterraScript adKey="29186183" /> {/* Popunder */}
+        <AdsterraScript adKey="29186185" /> {/* Social Bar */}
+        
         <Routes>
           {/* Main User Routes with Navbar */}
           <Route path="/" element={<><Navbar /><Home /></>} />
