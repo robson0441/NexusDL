@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() { return request.auth != null; }
+    function isOwnerEmail() { 
+      return isSignedIn() && request.auth.token.email == 'robsonbatista3@gmail.com'; 
+    }
+    function isAdmin() { 
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) || 
+        isOwnerEmail()
+      ); 
+    }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // Downloads
+    match /downloads/{downloadId} {
+      allow read: if existing().status == 'active' || isAdmin();
+      allow create: if isAdmin() && isValidDownload(incoming());
+      allow delete: if isAdmin();
+      allow update: if (
+        isAdmin() && isValidDownload(incoming())
+      ) || (
+        // Public click increment action
+        isSignedIn() && 
+        incoming().diff(existing()).affectedKeys().hasOnly(['clickCount', 'downloadCount']) &&
+        incoming().clickCount >= existing().clickCount &&
+        incoming().downloadCount >= existing().downloadCount
+      );
+    }
+
+    function isValidDownload(doc) {
+      return doc.title is string && doc.title.size() > 0 && doc.title.size() <= 200 &&
+             doc.downloadUrl is string && doc.downloadUrl.size() > 0 &&
+             doc.status in ['active', 'inactive'] &&
+             (doc.imageUrl == null || doc.imageUrl is string);
+    }
+
+    // Categories
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidCategory(incoming());
+      allow update: if isAdmin() && isValidCategory(incoming());
+      allow delete: if isAdmin();
+    }
+
+    function isValidCategory(doc) {
+      return doc.name is string && doc.name.size() > 0 && doc.name.size() <= 100 &&
+             doc.slug is string && doc.slug.size() > 0 && doc.slug.size() <= 150;
+    }
+
+    // Admins
+    match /admins/{adminId} {
+      allow read: if isSignedIn() && (request.auth.uid == adminId || isAdmin());
+      allow create: if isOwnerEmail() && request.auth.uid == adminId && isValidAdmin(incoming());
+      allow update, delete: if false; 
+    }
+
+    function isValidAdmin(doc) {
+      return doc.email is string && doc.email.size() > 0 &&
+             doc.role == 'admin' &&
+             (doc.createdAt == null || doc.createdAt is timestamp);
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Download": {
+      "title": "Download",
+      "description": "Represents a file available for download.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The name of the download." },
+        "description": { "type": "string", "description": "A detailed description of the file." },
+        "imageUrl": { "type": "string", "description": "URL to the cover image." },
+        "downloadUrl": { "type": "string", "description": "The actual external link to the file." },
+        "categoryId": { "type": "string", "description": "The ID of the category it belongs to." },
+        "status": { "type": "string", "enum": ["active", "inactive"], "description": "Whether the download is visible." },
+        "clickCount": { "type": "number", "description": "Number of times the download button was clicked." },
+        "downloadCount": { "type": "number", "description": "Number of times the actual download was released." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp." }
+      },
+      "required": ["title", "downloadUrl", "categoryId", "status"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "A category for downloads.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Category name." },
+        "slug": { "type": "string", "description": "URL friendly name." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "A user with administrative privileges.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin"] }
+      }
+    }
+  },
+  "firestore": {
+    "/downloads/{downloadId}": {
+      "schema": "Download",
+      "description": "Collection of all downloads."
+    },
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Collection of categories."
+    },
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "Collection of administrators."
+    }
+  }
+}
