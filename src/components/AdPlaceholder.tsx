@@ -11,6 +11,7 @@ interface AdPlaceholderProps {
 const AD_IDS = {
   banner_728: '29186188',
   banner_300: '29186187',
+  native: '29186184',
 };
 
 export const AdPlaceholder: React.FC<AdPlaceholderProps> = ({ type, className }) => {
@@ -30,6 +31,13 @@ export const AdPlaceholder: React.FC<AdPlaceholderProps> = ({ type, className })
     );
   }
 
-  // Fallback para social ou outros se necessário (Social Bar é injetado globalmente no App.tsx)
+  if (type === 'social') {
+    return (
+      <div className={cn("w-full flex justify-center", className)}>
+        <AdsterraBanner adKey={AD_IDS.native} width={300} height={250} />
+      </div>
+    );
+  }
+
   return null;
 };

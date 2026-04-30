@@ -36,33 +36,41 @@ export const AdsterraBanner = ({ adKey, width, height }: { adKey: string, width:
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    // Limpa o container antes de adicionar
+    // Limpa o container
     container.innerHTML = '';
 
-    const atOptionsScript = document.createElement('script');
-    atOptionsScript.type = 'text/javascript';
-    atOptionsScript.text = `
-      atOptions = {
-        'key' : '${adKey}',
-        'format' : 'iframe',
-        'height' : ${height},
-        'width' : ${width},
-        'params' : {}
-      };
-    `;
-    container.appendChild(atOptionsScript);
+    // Define atOptions no escopo global (window) antes de carregar o script de invoke
+    (window as any).atOptions = {
+      'key' : adKey,
+      'format' : 'iframe',
+      'height' : height,
+      'width' : width,
+      'params' : {}
+    };
 
-    const invokeScript = document.createElement('script');
-    invokeScript.type = 'text/javascript';
-    invokeScript.src = `//www.highperformanceformat.com/${adKey}/invoke.js`;
-    container.appendChild(invokeScript);
+    const script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = `//www.highperformanceformat.com/${adKey}/invoke.js`;
+    
+    container.appendChild(script);
+
+    return () => {
+      // Limpeza se for necessário
+    };
   }, [adKey, width, height]);
 
   return (
-    <div 
-      id={containerId} 
-      className="flex justify-center my-4 overflow-hidden min-h-[50px] bg-white/5 rounded-lg"
-      style={{ width: width ? `${width}px` : '100%', height: height ? `${height}px` : 'auto' }}
-    />
+    <div className="flex flex-col items-center">
+      <div 
+        id={containerId} 
+        className="flex justify-center my-4 overflow-hidden min-h-[50px] bg-white/5 rounded-lg"
+        style={{ width: width ? `${width}px` : '100%', height: height ? `${height}px` : 'auto' }}
+      />
+      {window.location.hostname.includes('ais-dev') && (
+        <span className="text-[10px] text-white/20 mb-4 px-2 py-1 border border-white/5 rounded italic">
+          Nota: Anúncios Adsterra podem não carregar em domínios de "preview". Teste no seu domínio final.
+        </span>
+      )}
+    </div>
   );
 };
